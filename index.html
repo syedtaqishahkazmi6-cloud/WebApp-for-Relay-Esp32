@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>8-Channel Control Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+
+        <div class="hdr">
+            <div class="top-row">
+                <span class="app-title">ESP32 · 8CH Hub</span>
+                <span class="clock" id="clock">00:00:00</span>
+            </div>
+            <div class="status-row">
+                <div class="pill" id="wifi-status"><div class="dot"></div>Wi-Fi</div>
+                <div class="pill" id="bt-status"><div class="dot"></div>Bluetooth</div>
+            </div>
+            <div class="conn-row">
+                <button class="conn-btn bt-btn" id="btConnect">⟳ Connect BT</button>
+                <button class="conn-btn wifi-btn" onclick="connectToESP32Wifi()">⟳ Connect Wi-Fi</button>
+            </div>
+            <div class="sys-bar" id="main-status">System: <span>Offline</span></div>
+        </div>
+
+        <main class="grid" id="relayGrid">
+            <!-- Relay buttons injected by script.js -->
+        </main>
+
+        <footer class="footer">
+            <button class="kill-btn" onclick="allOff()">⊗ ALL OFF</button>
+            <button class="exit-btn" onclick="exitApp()">✕ Exit</button>
+        </footer>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

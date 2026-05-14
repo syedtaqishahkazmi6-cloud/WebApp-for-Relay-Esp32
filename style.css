@@ -1,0 +1,256 @@
+/* ── Reset & Variables ─────────────────────────────── */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg:     #0d0d10;
+    --card:   #18181c;
+    --border: #2a2a30;
+    --dim:    #555;
+    --neon:   #39ff14;
+    --glow:   #fff01f;
+    --blue:   #3b8ef3;
+    --cyan:   #22d3ee;
+    --red:    #ff4455;
+}
+
+/* ── Base ──────────────────────────────────────────── */
+body {
+    background: var(--bg);
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+    height: 100dvh;        /* dvh = respects mobile browser chrome */
+    overflow: hidden;
+}
+
+/* ── App Shell ─────────────────────────────────────── */
+.wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding: 8px;
+    gap: 6px;
+}
+
+/* ── Header Card ───────────────────────────────────── */
+.hdr {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    flex-shrink: 0;
+}
+
+.top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+
+.app-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.clock {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    background: #222;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+/* ── Status Pills ──────────────────────────────────── */
+.status-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dim);
+    flex: 1;
+    transition: 0.3s;
+}
+
+.pill .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dim);
+    flex-shrink: 0;
+    transition: 0.3s;
+}
+
+.pill.wifi-on {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+.pill.wifi-on .dot {
+    background: var(--cyan);
+    box-shadow: 0 0 6px var(--cyan);
+}
+
+.pill.bt-on {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+.pill.bt-on .dot {
+    background: var(--blue);
+    box-shadow: 0 0 6px var(--blue);
+}
+
+/* ── Connect Buttons ───────────────────────────────── */
+.conn-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+
+.conn-btn {
+    flex: 1;
+    padding: 8px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #1e1e22;
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: 0.15s;
+}
+.conn-btn:active { transform: scale(0.97); }
+
+.bt-btn   { border-color: var(--blue); color: var(--blue); }
+.wifi-btn { border-color: var(--cyan); color: var(--cyan); }
+
+/* ── System Status Bar ─────────────────────────────── */
+.sys-bar {
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+}
+.sys-bar span         { color: #888; }
+.sys-bar .online      { color: var(--neon); }
+.sys-bar .warning     { color: #f97316; }
+.sys-bar .danger      { color: var(--red); }
+
+/* ── Relay Grid ────────────────────────────────────── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    flex: 1;
+    overflow: hidden;   /* never scroll — all 8 always visible */
+}
+
+.relay {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: 0.15s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    padding: 6px 4px;
+}
+.relay:active { transform: scale(0.93); }
+
+.relay-num {
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--dim);
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+
+.relay svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--dim);
+    transition: 0.3s;
+}
+
+.relay span {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.2;
+    transition: 0.3s;
+    letter-spacing: 0.3px;
+}
+
+/* Active (ON) state */
+.relay.active {
+    border-color: var(--neon);
+    background: #0d1f0d;
+}
+.relay.active .relay-num { color: var(--neon); }
+.relay.active svg         { fill: var(--glow); }
+.relay.active span        { color: #ccc; }
+
+/* ── Footer ────────────────────────────────────────── */
+.footer {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.kill-btn {
+    flex: 1;
+    padding: 11px 6px;
+    background: #2a0a0a;
+    border: 1.5px solid var(--red);
+    color: var(--red);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+    letter-spacing: 0.5px;
+}
+.kill-btn:active { transform: scale(0.97); background: #3d0e0e; }
+
+.exit-btn {
+    padding: 11px 16px;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    color: #666;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+}
+.exit-btn:active { transform: scale(0.97); }
+
+/* ── Very small phones (< 360px wide) ─────────────── */
+@media (max-width: 359px) {
+    .relay svg  { width: 18px; height: 18px; }
+    .relay span { font-size: 8px; }
+}
